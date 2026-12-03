@@ -33,6 +33,7 @@ const pipPositions = {
     [75, 75],
   ],
 };
+
 const dice = {
   x: 675,
   y: 250,
@@ -43,7 +44,8 @@ let diceValue = 1;
 
 function drawDice() {
   r.DrawRectangleLines(dice.x, dice.y, dice.size, dice.size, r.BLACK);
-  for (let position of pipPositions[diceValue]) {
+
+  for (const position of pipPositions[diceValue]) {
     r.DrawCircle(dice.x + position[0], dice.y + position[1], 10, r.BLACK);
   }
 }
@@ -55,7 +57,12 @@ function updateDice() {
   }
 }
 
+function getDiceValue() {
+  return diceValue;
+}
+
 module.exports = {
   drawDice,
   updateDice,
+  getDiceValue,
 };

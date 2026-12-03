@@ -32,56 +32,65 @@ function drawGrid() {
   }
 }
 
+function drawCell(row, col, color) {
+  const x = boardX + col * cellSize;
+  const y = boardY + row * cellSize;
+
+  r.DrawRectangle(x, y, cellSize, cellSize, color);
+}
+
 function drawHomeLanes() {
+  // Red lane
   drawCell(6, 1, r.RED);
+
   for (let col = 1; col <= 5; col++) {
     drawCell(7, col, r.RED);
   }
 
+  // Green lane
   drawCell(1, 8, r.GREEN);
+
   for (let row = 1; row <= 5; row++) {
     drawCell(row, 7, r.GREEN);
   }
 
+  // Blue lane
   drawCell(8, 13, r.BLUE);
+
   for (let col = 9; col <= 13; col++) {
     drawCell(7, col, r.BLUE);
   }
 
+  // Yellow lane
   drawCell(13, 6, r.YELLOW);
+
   for (let row = 9; row <= 13; row++) {
     drawCell(row, 7, r.YELLOW);
   }
 }
 
 function drawCentre() {
-  r.DrawRectangle(
-    160 + 6 * cellSize,
-    60 + 6 * cellSize,
-    3 * cellSize,
-    3 * cellSize,
-    r.GOLD,
-  );
-  r.DrawLine(
-    160 + 6 * cellSize,
-    60 + 6 * cellSize,
-    160 + 9 * cellSize,
-    60 + 9 * cellSize,
-    r.BLACK,
-  );
-  r.DrawLine(
-    160 + 9 * cellSize,
-    60 + 6 * cellSize,
-    160 + 6 * cellSize,
-    60 + 9 * cellSize,
-    r.BLACK,
-  );
-}
+  const centreX = boardX + 6 * cellSize;
+  const centreY = boardY + 6 * cellSize;
+  const centreSize = 3 * cellSize;
 
-function drawCell(row, col, color) {
-  const x = boardX + col * cellSize;
-  const y = boardY + row * cellSize;
-  r.DrawRectangle(x, y, cellSize, cellSize, color);
+  r.DrawRectangle(centreX, centreY, centreSize, centreSize, r.GOLD);
+
+  r.DrawLine(
+    centreX,
+    centreY,
+    centreX + centreSize,
+    centreY + centreSize,
+    r.BLACK,
+  );
+
+  r.DrawLine(
+    centreX + centreSize,
+    centreY,
+    centreX,
+    centreY + centreSize,
+    r.BLACK,
+  );
 }
 
 function drawHomes() {
